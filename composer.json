@@ -1,30 +1,26 @@
 {
     "name": "ollieread/laravel-toolkit",
     "type": "library",
-    "description": "",
+    "description": "A toolkit to simplify the day to day development of Laravel applications.",
     "license": "MIT",
-    "version": "v3.3.1",
     "authors": [
         {
             "name": "Ollie Read",
-            "email": "labs@ollieread.com"
+            "email": "code@ollieread.com"
         }
     ],
     "require": {
-        "php": "^7.2",
-        "laravel/framework": "^5.5"
+        "php": "^8.3",
+        "laravel/framework": "^13.0"
     },
     "autoload": {
-        "classmap": [],
         "psr-4": {
             "Ollieread\\Toolkit\\": "src/"
         }
     },
     "extra": {
-        "laravel": {
-            "providers": [
-                "Ollieread\\Toolkit\\ServiceProvider"
-            ]
+        "branch-alias": {
+            "dev-main": "4.x-dev"
         }
     }
 }

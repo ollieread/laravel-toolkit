@@ -48,6 +48,11 @@
   "require-dev": {
     "captainhook/captainhook": "^5.29",
     "captainhook/hook-installer": "^1.0",
-    "ramsey/conventional-commits": "^1.7"
+    "ramsey/conventional-commits": "^1.7",
+    "friendsofphp/php-cs-fixer": "^3.95"
+  },
+  "scripts": {
+    "cs": "php-cs-fixer fix",
+    "cs:check": "php-cs-fixer check --diff"
   }
 }

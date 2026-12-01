@@ -1,10 +1,10 @@
 {
-    "commit-msg": {
-        "enabled": true,
-        "actions": [
-            {
-                "action": "\\Ramsey\\CaptainHook\\ValidateConventionalCommit"
-            }
-        ]
-    }
+  "commit-msg": {
+    "enabled": true,
+    "actions": [
+      {
+        "action": "\\Ramsey\\CaptainHook\\ValidateConventionalCommit"
+      }
+    ]
+  }
 }

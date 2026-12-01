@@ -1,0 +1,10 @@
+* text=auto eol=lf
+
+/.editorconfig                 export-ignore
+/.gitattributes                export-ignore
+/.github                       export-ignore
+/.gitignore                    export-ignore
+/.php-cs-fixer.dist.php        export-ignore
+/.release-please-manifest.json export-ignore
+/captainhook.json              export-ignore
+/release-please-config.json    export-ignore

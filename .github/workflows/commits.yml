@@ -1,0 +1,44 @@
+name: Conventional commits
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+
+      - run: composer install --no-interaction --no-progress
+
+      - name: Validate pull request title
+        if: github.event_name == 'pull_request'
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: vendor/bin/conventional-commits validate "$TITLE"
+
+      - name: Validate commits
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+        run: |
+          # A force push leaves "before" unreachable, so fall back to checking only the head commit.
+          if git cat-file -e "$BASE^{commit}" 2>/dev/null; then range=("$BASE..$HEAD"); else range=(-1 "$HEAD"); fi
+          status=0
+          for sha in $(git rev-list --no-merges "${range[@]}"); do
+            vendor/bin/conventional-commits validate "$(git log -1 --format=%B "$sha")" || status=1
+          done
+          exit $status

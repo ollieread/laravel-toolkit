@@ -1,26 +1,53 @@
 {
-    "name": "ollieread/laravel-toolkit",
-    "type": "library",
-    "description": "A toolkit to simplify the day to day development of Laravel applications.",
-    "license": "MIT",
-    "authors": [
-        {
-            "name": "Ollie Read",
-            "email": "code@ollieread.com"
-        }
-    ],
-    "require": {
-        "php": "^8.3",
-        "laravel/framework": "^13.0"
-    },
-    "autoload": {
-        "psr-4": {
-            "Ollieread\\Toolkit\\": "src/"
-        }
-    },
-    "extra": {
-        "branch-alias": {
-            "dev-main": "4.x-dev"
-        }
+  "name": "ollieread/laravel-toolkit",
+  "type": "library",
+  "description": "A toolkit to simplify the day to day development of Laravel applications.",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Ollie Read",
+      "email": "code@ollieread.com"
     }
+  ],
+  "require": {
+    "php": "^8.3",
+    "laravel/framework": "^13.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "Ollieread\\Toolkit\\": "src/"
+    }
+  },
+  "extra": {
+    "branch-alias": {
+      "dev-main": "4.x-dev"
+    },
+    "ramsey/conventional-commits": {
+      "config": {
+        "typeCase": "lower",
+        "types": [
+          "build",
+          "chore",
+          "ci",
+          "docs",
+          "perf",
+          "refactor",
+          "revert",
+          "style",
+          "test"
+        ],
+        "descriptionEndMark": ""
+      }
+    }
+  },
+  "config": {
+    "allow-plugins": {
+      "captainhook/hook-installer": true
+    }
+  },
+  "require-dev": {
+    "captainhook/captainhook": "^5.29",
+    "captainhook/hook-installer": "^1.0",
+    "ramsey/conventional-commits": "^1.7"
+  }
 }
